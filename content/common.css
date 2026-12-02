@@ -1,0 +1,6 @@
+/* Página de vídeo curto travada: a página em si não rola. */
+html.svc-locked,
+html.svc-locked body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}

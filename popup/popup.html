@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scroll Zero</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon48.png" alt="" width="32" height="32" />
+      <div>
+        <h1>Scroll Zero</h1>
+        <p>O feed some. O vídeo do link toca, o próximo não.</p>
+      </div>
+    </header>
+
+    <ul>
+      <li>
+        <label>
+          <span class="text">
+            <strong>YouTube Shorts</strong>
+            <small>Some da home, busca e menu. Link de Short abre no player normal.</small>
+          </span>
+          <input type="checkbox" role="switch" data-key="youtube" />
+        </label>
+      </li>
+      <li>
+        <label>
+          <span class="text">
+            <strong>Instagram Reels</strong>
+            <small>Esconde a aba Reels. Reel de link toca sem rolar para o próximo.</small>
+          </span>
+          <input type="checkbox" role="switch" data-key="instagram" />
+        </label>
+      </li>
+      <li>
+        <label>
+          <span class="text">
+            <strong>TikTok</strong>
+            <small>Bloqueia o feed. Vídeo de link toca sem rolar para o próximo.</small>
+          </span>
+          <input type="checkbox" role="switch" data-key="tiktok" />
+        </label>
+      </li>
+    </ul>
+
+    <footer>Vale na hora, inclusive nas abas já abertas.</footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+/*
+ * Esconde Shorts no YouTube (desktop e m.youtube.com).
+ * Tudo fica sob html.svc-on-youtube, para o interruptor do popup ligar/desligar na hora.
+ */
+
+/* Prateleiras de Shorts: home, inscrições, busca, canal, ao lado do vídeo */
+html.svc-on-youtube ytd-reel-shelf-renderer,
+html.svc-on-youtube ytd-rich-shelf-renderer[is-shorts],
+html.svc-on-youtube ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.svc-on-youtube ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.svc-on-youtube ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+html.svc-on-youtube ytd-rich-shelf-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.svc-on-youtube grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
+html.svc-on-youtube grid-shelf-view-model:has(a[href^="/shorts/"]),
+
+/* Shorts soltos no meio de listas e grades */
+html.svc-on-youtube ytm-shorts-lockup-view-model,
+html.svc-on-youtube ytm-shorts-lockup-view-model-v2,
+html.svc-on-youtube ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube ytd-video-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube yt-lockup-view-model:has(a[href^="/shorts/"]),
+
+/* Entrada "Shorts" no menu lateral, menu compacto e aba do canal */
+html.svc-on-youtube ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.svc-on-youtube ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.svc-on-youtube ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.svc-on-youtube yt-tab-shape[tab-title="Shorts"],
+
+/* m.youtube.com */
+html.svc-on-youtube ytm-reel-shelf-renderer,
+html.svc-on-youtube ytm-rich-section-renderer:has(ytm-reel-shelf-renderer),
+html.svc-on-youtube ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.svc-on-youtube ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
+html.svc-on-youtube ytm-rich-item-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube ytm-video-with-context-renderer:has(a[href^="/shorts/"]),
+html.svc-on-youtube ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+
+/* Itens marcados por texto pelo youtube.js (chips "Shorts" etc.) */
+html.svc-on-youtube [data-svc-hidden] {
+  display: none !important;
+}
