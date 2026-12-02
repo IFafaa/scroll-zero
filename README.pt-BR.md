@@ -129,6 +129,8 @@ content/instagram.css  Esconde a aba Reels
 content/tiktok.js      Reconhece os vídeos e o feed do TikTok
 popup/                 Interruptores por site e seletor de idioma
 icons/                 Ícones
+store/                 Imagens e textos para as lojas (não fazem parte da extensão)
+PRIVACY.md             Política de privacidade
 ```
 
 ## Licença

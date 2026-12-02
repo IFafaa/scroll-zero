@@ -129,6 +129,8 @@ content/instagram.css  Hides the Reels tab
 content/tiktok.js      Recognizes TikTok videos and the feed
 popup/                 Per-site switches and language picker
 icons/                 Icons
+store/                 Store images and listing texts (not part of the extension)
+PRIVACY.md             Privacy policy
 ```
 
 ## License
