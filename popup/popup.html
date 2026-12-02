@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,7 +11,7 @@
       <img src="../icons/icon48.png" alt="" width="32" height="32" />
       <div>
         <h1>Scroll Zero</h1>
-        <p>O feed some. O vídeo do link toca, o próximo não.</p>
+        <p data-i18n="tagline"></p>
       </div>
     </header>
 
@@ -19,8 +19,8 @@
       <li>
         <label>
           <span class="text">
-            <strong>YouTube Shorts</strong>
-            <small>Some da home, busca e menu. Link de Short abre no player normal.</small>
+            <strong data-i18n="youtubeTitle"></strong>
+            <small data-i18n="youtubeDesc"></small>
           </span>
           <input type="checkbox" role="switch" data-key="youtube" />
         </label>
@@ -28,8 +28,8 @@
       <li>
         <label>
           <span class="text">
-            <strong>Instagram Reels</strong>
-            <small>Esconde a aba Reels. Reel de link toca sem rolar para o próximo.</small>
+            <strong data-i18n="instagramTitle"></strong>
+            <small data-i18n="instagramDesc"></small>
           </span>
           <input type="checkbox" role="switch" data-key="instagram" />
         </label>
@@ -37,15 +37,21 @@
       <li>
         <label>
           <span class="text">
-            <strong>TikTok</strong>
-            <small>Bloqueia o feed. Vídeo de link toca sem rolar para o próximo.</small>
+            <strong data-i18n="tiktokTitle"></strong>
+            <small data-i18n="tiktokDesc"></small>
           </span>
           <input type="checkbox" role="switch" data-key="tiktok" />
         </label>
       </li>
     </ul>
 
-    <footer>Vale na hora, inclusive nas abas já abertas.</footer>
+    <label class="language">
+      <span data-i18n="language"></span>
+      <select id="language"></select>
+    </label>
+
+    <footer data-i18n="footer"></footer>
+    <script src="../i18n/strings.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

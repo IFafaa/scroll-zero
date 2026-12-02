@@ -1,9 +1,9 @@
 /*
- * Esconde a aba Reels do Instagram: menu lateral (desktop), barra de baixo
- * (celular) e aba "Reels" dentro dos perfis (/usuario/reels/).
- * Links de um Reel específico (/reel/ID, /reels/ID) continuam visíveis,
- * para o que mandarem no Direct abrir normalmente.
+ * Hides Instagram's Reels tab: side menu (desktop), bottom bar (mobile) and
+ * the "Reels" tab on profiles (/username/reels/).
+ * Links to one specific Reel (/reel/ID, /reels/ID) stay visible, so whatever
+ * people send you in Direct still opens.
  */
-html.svc-on-instagram a[href$="/reels/"] {
+html.sz-on-instagram a[href$="/reels/"] {
   display: none !important;
 }

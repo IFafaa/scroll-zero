@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "Hides YouTube Shorts, Instagram Reels and the TikTok feed. Videos opened from a link still play, but you can't scroll to the next.",
+    "description": "Extension description shown in the browser and in stores."
+  }
+}

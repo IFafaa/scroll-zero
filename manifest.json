@@ -2,8 +2,9 @@
   "manifest_version": 3,
   "name": "Scroll Zero",
   "short_name": "Scroll Zero",
-  "version": "1.0.0",
-  "description": "Esconde Shorts, Reels e o feed do TikTok. Vídeo aberto por link toca normalmente, mas não dá para rolar para o próximo.",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon16.png",
@@ -23,19 +24,19 @@
   "content_scripts": [
     {
       "matches": ["*://*.youtube.com/*"],
-      "js": ["content/common.js", "content/youtube.js"],
+      "js": ["i18n/strings.js", "content/common.js", "content/youtube.js"],
       "css": ["content/common.css", "content/youtube.css"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://*.instagram.com/*"],
-      "js": ["content/common.js", "content/instagram.js"],
+      "js": ["i18n/strings.js", "content/common.js", "content/instagram.js"],
       "css": ["content/common.css", "content/instagram.css"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://*.tiktok.com/*"],
-      "js": ["content/common.js", "content/tiktok.js"],
+      "js": ["i18n/strings.js", "content/common.js", "content/tiktok.js"],
       "css": ["content/common.css"],
       "run_at": "document_start"
     }

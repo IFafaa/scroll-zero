@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "ショート、リール、TikTok のフィードを非表示にします。リンクから開いた動画は再生されますが、次の動画へはスクロールできません。",
+    "description": "Extension description shown in the browser and in stores."
+  }
+}

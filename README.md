@@ -1,118 +1,136 @@
 # Scroll Zero
 
-Extensão de navegador que tira os vídeos curtos da sua frente: esconde os Shorts do YouTube,
-a aba Reels do Instagram e bloqueia o feed do TikTok.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-Se alguém te mandar um link, o vídeo abre e toca normalmente. Só não dá para rolar para o
-próximo.
+A browser extension that gets short videos out of your way: it hides YouTube Shorts and
+Instagram's Reels tab, and blocks the TikTok feed.
 
-Funciona no Chrome, Edge, Brave, Opera (e outros baseados no Chromium) e no Firefox.
-Não coleta nenhum dado.
+If someone sends you a link, the video opens and plays normally. You just can't scroll to the
+next one.
 
-## O que ela faz
+Works on Chrome, Edge, Brave, Opera (and other Chromium-based browsers) and Firefox.
+Collects no data. The interface is available in English, Português (Brasil), Español,
+Français, Deutsch, Italiano, Русский, 日本語 and 简体中文.
 
-| Site | Feed / aba | Vídeo aberto por link |
+## What it does
+
+| Site | Feed / tab | Video opened from a link |
 |---|---|---|
-| **YouTube** | Os Shorts somem da home, busca, inscrições, canal, menu lateral e da coluna ao lado do vídeo. `youtube.com/shorts` vai para a home. | `/shorts/ID` abre no player normal (`/watch?v=ID`), que não tem rolagem infinita. |
-| **Instagram** | A aba Reels some do menu e dos perfis. `instagram.com/reels/` fica bloqueado. | `/reel/ID` toca. A página fica travada e ir para o próximo Reel cobre a tela com um aviso. |
-| **TikTok** | O feed (Para Você, Seguindo, Explorar, Amigos) fica bloqueado. | `/@usuario/video/ID` toca. A página fica travada e ir para o próximo cobre a tela com um aviso. |
+| **YouTube** | Shorts disappear from home, search, subscriptions, channels, the side menu and the column next to the video. `youtube.com/shorts` goes to the home page. | `/shorts/ID` opens in the regular player (`/watch?v=ID`), which has no endless scroll. |
+| **Instagram** | The Reels tab disappears from the menu and from profiles. `instagram.com/reels/` is blocked. | `/reel/ID` plays. The page is locked, and moving on to the next Reel covers the screen with a notice. |
+| **TikTok** | The feed (For You, Following, Explore, Friends) is blocked. | `/@user/video/ID` plays. The page is locked, and moving on to the next video covers the screen with a notice. |
 
-Cada site tem um interruptor no ícone da extensão. A mudança vale na hora, inclusive nas abas
-já abertas.
+Each site has its own switch in the extension's popup. Changes apply right away, even in tabs
+that are already open.
 
-### A regra do "vídeo do link"
+### The "linked video" rule
 
-- O primeiro vídeo curto que você abre a partir de uma página normal (um link no WhatsApp, uma
-  conversa do Direct, um perfil) é liberado.
-- Nessa página, a rolagem, as setas do teclado e o gesto de arrastar ficam travados. A lista de
-  comentários continua rolando.
-- Se mesmo assim o site trocar para outro vídeo curto (por um botão de "próximo", por exemplo),
-  a extensão pausa o vídeo e cobre a tela com um aviso, com o botão **Voltar ao vídeo do link**.
-- Saiu para uma página normal e abriu outro link? Esse novo vídeo também é liberado.
+- The first short video you open from a regular page (a link in WhatsApp, a Direct message, a
+  profile) is allowed.
+- On that page, scrolling, the arrow keys and swiping are locked. The comments still scroll.
+- If the site still switches to another short video (through a "next" button, for example),
+  the extension pauses it and covers the screen with a notice that has a **Back to the linked
+  video** button.
+- Went back to a regular page and opened another link? That new video is allowed too.
 
-## Instalação
+## Installation
 
-A extensão ainda não está nas lojas, então a instalação é manual. Leva um minuto.
+The extension isn't in the stores yet, so installation is manual. It takes about a minute.
 
 ### Chrome, Edge, Brave, Opera
 
-1. **Baixe a extensão:** [scroll-zero-main.zip](https://github.com/IFafaa/scroll-zero/archive/refs/heads/main.zip)
-   (ou, nesta página, botão verde **Code** → **Download ZIP**).
-2. **Extraia o ZIP numa pasta que vai ficar onde está**, por exemplo em `Documentos`.
-   O navegador lê a extensão direto dessa pasta: se ela for apagada ou movida, a extensão para
-   de funcionar.
-3. Abra a página de extensões do navegador:
+1. **Download the extension:** [scroll-zero-main.zip](https://github.com/IFafaa/scroll-zero/archive/refs/heads/main.zip)
+   (or, on this page, the green **Code** button → **Download ZIP**).
+2. **Unzip it into a folder that will stay where it is**, for example in `Documents`.
+   The browser reads the extension straight from that folder: if the folder is deleted or
+   moved, the extension stops working.
+3. Open the browser's extensions page:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
    - Brave: `brave://extensions`
    - Opera: `opera://extensions`
-4. Ligue o **Modo do desenvolvedor** (no Chrome fica no canto superior direito; no Edge, no
-   menu da esquerda).
-5. Clique em **Carregar sem compactação** e escolha a pasta extraída, a que tem o arquivo
-   `manifest.json` dentro (normalmente `scroll-zero-main`).
-6. Opcional: clique no ícone de quebra-cabeça da barra e fixe a **Scroll Zero**.
+4. Turn on **Developer mode** (top-right corner in Chrome; left-hand menu in Edge).
+5. Click **Load unpacked** and pick the unzipped folder, the one that has the `manifest.json`
+   file inside (usually `scroll-zero-main`).
+6. Optional: click the puzzle-piece icon in the toolbar and pin **Scroll Zero**.
 
-Pronto. Abra o YouTube e os Shorts já não aparecem.
+Done. Open YouTube and the Shorts are gone.
 
-> Quem usa git pode clonar em vez de baixar o ZIP:
-> `git clone https://github.com/IFafaa/scroll-zero.git` e carregar a pasta clonada.
+> If you use git, you can clone instead of downloading the ZIP:
+> `git clone https://github.com/IFafaa/scroll-zero.git`, then load the cloned folder.
 
-### Firefox (128 ou mais novo)
+### Firefox (128 or newer)
 
-1. Baixe e extraia o ZIP, como no passo 1 e 2 acima.
-2. Abra `about:debugging#/runtime/this-firefox`.
-3. Clique em **Carregar extensão temporária…** e escolha o arquivo `manifest.json` da pasta.
+1. Download and unzip the ZIP, as in steps 1 and 2 above.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and pick the `manifest.json` file in the folder.
 
-No Firefox comum, extensão carregada assim some quando o navegador fecha. No Firefox Developer
-Edition ou Nightly dá para mantê-la instalada desligando a exigência de assinatura em
-`about:config` (`xpinstall.signatures.required = false`) e instalando o ZIP pelo
+In regular Firefox, an add-on loaded this way is removed when the browser closes. In Firefox
+Developer Edition or Nightly you can keep it installed by turning off signature enforcement in
+`about:config` (`xpinstall.signatures.required = false`) and installing the ZIP from
 `about:addons`.
 
 ### Safari
 
-Não carrega direto. Precisa converter com o Xcode (`xcrun safari-web-extension-converter`).
+It doesn't load directly. It has to be converted with Xcode
+(`xcrun safari-web-extension-converter`).
 
-## Atualizar
+## Language
 
-Baixe o ZIP de novo, substitua os arquivos da pasta antiga pelos novos e clique no botão de
-recarregar (↻) da extensão em `chrome://extensions`. Depois recarregue as abas do YouTube,
-Instagram e TikTok. Quem clonou com git só precisa de `git pull` e do mesmo recarregar.
+The popup and the on-page notice follow your browser's language. To pick one yourself, open
+the extension's popup and choose it under **Language**.
 
-## Privacidade
+## Updating
 
-A extensão não coleta, não envia e não guarda nenhum dado seu. Ela não faz nenhuma requisição
-de rede. A única coisa que salva, no próprio navegador, é a posição dos três interruptores.
+Download the ZIP again, replace the files in your old folder with the new ones, and click the
+reload button (↻) on the extension in `chrome://extensions`. Then reload your YouTube,
+Instagram and TikTok tabs. If you cloned it with git, run `git pull` and reload the same way.
 
-Permissões que ela pede:
+## Privacy
 
-- **storage**: guardar os interruptores.
-- **Acesso a youtube.com, instagram.com e tiktok.com**: para esconder os vídeos curtos nesses
-  três sites. Ela não roda em nenhum outro site.
+The extension doesn't collect, send or store any of your data. It makes no network requests.
+The only thing it saves, inside your own browser, is the position of its switches and your
+language choice.
 
-## Quando um site mudar o layout
+Permissions it asks for:
 
-YouTube, Instagram e TikTok mudam o HTML com frequência. Se algum Short ou a aba Reels voltar
-a aparecer, abra uma [issue](https://github.com/IFafaa/scroll-zero/issues) com um print.
-O ajuste quase sempre é um seletor novo em `content/youtube.css` ou `content/instagram.css`.
+- **storage**: to remember the switches and the language.
+- **Access to youtube.com, instagram.com and tiktok.com**: to hide short videos on those three
+  sites. It doesn't run on any other site.
 
-A trava do "próximo vídeo" não depende do layout: ela olha o endereço da página, então continua
-funcionando mesmo quando o visual muda.
+## When a site changes its layout
 
-## Arquivos
+YouTube, Instagram and TikTok change their HTML often. If a Short or the Reels tab shows up
+again, open an [issue](https://github.com/IFafaa/scroll-zero/issues) with a screenshot.
+The fix is almost always a new selector in `content/youtube.css` or `content/instagram.css`.
+
+The "next video" lock doesn't depend on the layout: it watches the page address, so it keeps
+working even when the look changes.
+
+## Adding a language
+
+1. In `i18n/strings.js`, add the language to `LANGUAGES` and add a block with the same code to
+   `STRINGS`, translating every key from the `en` block.
+2. In `_locales/`, add a folder using the browser's locale code (for example `pt_BR`) with a
+   `messages.json` holding the translated `extDescription`.
+
+## Files
 
 ```
-manifest.json          Manifest V3, o mesmo para Chromium e Firefox
-content/common.js      Motor: detecta troca de endereço, trava a rolagem, mostra o aviso
-content/common.css     Trava a rolagem da página do vídeo
-content/youtube.js     Manda Shorts para o player normal, esconde chips e menu pelo texto
-content/youtube.css    Esconde prateleiras e itens de Shorts
-content/instagram.js   Reconhece /reel/ID, /reels/ID e o feed /reels/
-content/instagram.css  Esconde a aba Reels
-content/tiktok.js      Reconhece os vídeos e o feed do TikTok
-popup/                 Interruptores por site
-icons/                 Ícones
+manifest.json          Manifest V3, the same for Chromium and Firefox
+_locales/              Extension description in each language (browser and stores)
+i18n/strings.js        Popup and on-page notice text in each language
+content/common.js      Engine: detects URL changes, locks scrolling, shows the notice
+content/common.css     Locks scrolling on the video page
+content/youtube.js     Sends Shorts to the regular player, hides chips and menu items by text
+content/youtube.css    Hides Shorts shelves and items
+content/instagram.js   Recognizes /reel/ID, /reels/ID and the /reels/ feed
+content/instagram.css  Hides the Reels tab
+content/tiktok.js      Recognizes TikTok videos and the feed
+popup/                 Per-site switches and language picker
+icons/                 Icons
 ```
 
-## Licença
+## License
 
-[MIT](LICENSE). Pode usar, copiar, modificar e redistribuir.
+[MIT](LICENSE). You can use, copy, modify and redistribute it.

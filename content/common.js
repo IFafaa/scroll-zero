@@ -1,24 +1,25 @@
 /*
- * Scroll Zero — motor compartilhado pelos três sites.
+ * Scroll Zero — engine shared by the three sites.
  *
- * Cada site informa como classificar a URL atual:
- *   { type: 'short', id }  -> página de UM vídeo curto (Reel, vídeo do TikTok...)
- *   { type: 'feed' }       -> feed infinito de vídeos curtos
- *   { type: 'other' }      -> qualquer outra página
- *   + `redirect` opcional  -> manda o navegador para outra URL (ex.: Shorts -> player normal)
+ * Each site tells the engine how to classify the current URL:
+ *   { type: 'short', id }  -> page of ONE short video (a Reel, a TikTok video...)
+ *   { type: 'feed' }       -> endless feed of short videos
+ *   { type: 'other' }      -> any other page
+ *   + optional `redirect`  -> send the browser to another URL (e.g. Shorts -> regular player)
  *
- * Regra do "vídeo do link": o primeiro vídeo curto aberto a partir de uma
- * página normal (ou num carregamento novo, vindo de um link) pode ser assistido.
- * Nessa página a rolagem fica travada. Se mesmo assim a URL mudar dele para
- * OUTRO vídeo curto sem passar por uma página normal, isso é "ir para o
- * próximo": a extensão pausa tudo e cobre a tela com um aviso.
+ * The "linked video" rule: the first short video opened from a regular page
+ * (or on a fresh page load, i.e. from a link) may be watched. On that page
+ * scrolling is locked. If the URL still changes from it to ANOTHER short video
+ * without going through a regular page, that is "moving on to the next one":
+ * the engine pauses everything and covers the screen with a notice.
  */
 (() => {
   'use strict';
-  if (globalThis.__svc) return;
+  if (globalThis.__scrollZero) return;
 
   const api = globalThis.browser ?? globalThis.chrome;
-  const DEFAULTS = Object.freeze({ youtube: true, instagram: true, tiktok: true });
+  const i18n = globalThis.__scrollZeroI18n;
+  const DEFAULTS = Object.freeze({ youtube: true, instagram: true, tiktok: true, language: 'auto' });
   const SCROLL_KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End']);
   const POLL_MS = 200;
 
@@ -36,7 +37,7 @@
         if (area === 'local') cb();
       });
     } catch {
-      /* sem API de storage: fica com o padrão */
+      /* no storage API: keep the defaults */
     }
   }
 
@@ -53,10 +54,10 @@
     return root instanceof ShadowRoot ? root.host : null;
   }
 
-  // Sobe a partir do alvo do gesto até o primeiro container que rola de verdade.
-  // Se ele contém um <video>, rolar ali troca de vídeo (é o feed): bloqueia.
-  // Se não contém (comentários, descrição), deixa rolar normalmente.
-  // Sem container rolável no caminho = rolagem da página inteira: bloqueia.
+  // Walk up from the gesture target to the first container that actually scrolls.
+  // If it holds a <video>, scrolling it switches videos (it's the feed): block.
+  // If it doesn't (comments, description), let it scroll.
+  // No scrollable container on the way = the whole page scrolls: block.
   function scrollsTheFeed(target) {
     let el = target instanceof Element ? target : null;
     while (el && el !== document.body && el !== document.documentElement) {
@@ -70,6 +71,7 @@
     return true;
   }
 
+  // Builds elements without innerHTML: YouTube enforces Trusted Types.
   function h(tag, attrs = {}, ...children) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -105,19 +107,22 @@
   `;
 
   function createOverlay() {
-    // Nome de elemento próprio + Shadow DOM: o CSS do site não alcança o aviso.
-    const host = document.createElement('svc-overlay');
+    // Own element name + Shadow DOM: the site's CSS can't reach the notice.
+    const host = document.createElement('scroll-zero-overlay');
     host.style.cssText =
       'all: initial !important; display: block !important; position: fixed !important;' +
       'inset: 0 !important; z-index: 2147483647 !important;';
     const shadow = host.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
     style.textContent = OVERLAY_CSS;
-    const title = h('h1', { id: 'svc-title' });
+    const title = h('h1', { id: 'sz-title' });
     const text = h('p');
     const actions = h('div', { class: 'actions' });
     const card = h('div', { class: 'card' }, h('div', { class: 'brand' }, 'Scroll Zero'), title, text, actions);
-    shadow.append(style, h('div', { class: 'backdrop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'svc-title' }, card));
+    shadow.append(
+      style,
+      h('div', { class: 'backdrop', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sz-title' }, card),
+    );
     return { host, title, text, actions };
   }
 
@@ -126,26 +131,29 @@
       try {
         m.pause();
       } catch {
-        /* ignora */
+        /* ignore */
       }
     });
   }
 
   function createEngine(cfg) {
     const root = document.documentElement;
-    const onClass = `svc-on-${cfg.key}`;
+    const onClass = `sz-on-${cfg.key}`;
     let enabled = true;
+    let language = 'auto';
     let ready = false;
     let lastHref = '';
-    let prevType = null; // tipo da página anterior nesta aba (null = carregamento novo)
-    let allowed = null; // { id, url } do vídeo que veio pelo link
+    let prevType = null; // type of the previous page in this tab (null = fresh load)
+    let allowed = null; // { id, url } of the video that came from a link
     let mode = 'idle'; // 'idle' | 'locked' | 'blocked'
     let blockKind = null; // 'next' | 'feed'
     let overlay = null;
     let redirectingTo = null;
 
-    // Assume ligado até ler as configurações, para o CSS já esconder tudo sem piscar.
+    // Assume enabled until settings load, so the CSS hides everything without a flash.
     root.classList.add(onClass);
+
+    const t = (key, ...args) => i18n.t(i18n.resolve(language), key, ...args);
 
     function classifyNow() {
       try {
@@ -192,7 +200,7 @@
 
     function setMode(next, kind = null) {
       mode = next;
-      root.classList.toggle('svc-locked', next !== 'idle');
+      root.classList.toggle('sz-locked', next !== 'idle');
       if (next === 'blocked') {
         blockKind = kind;
         showOverlay();
@@ -206,24 +214,15 @@
 
     function overlayContent() {
       const go = (url) => () => location.assign(url);
-      if (blockKind === 'feed') {
-        const buttons = [];
-        if (cfg.exitUrl) buttons.push({ label: `Ir para o início do ${cfg.siteName}`, run: go(cfg.exitUrl) });
-        if (history.length > 1) buttons.push({ label: 'Voltar', run: () => history.back() });
-        return {
-          title: `Feed de ${cfg.feedName} bloqueado`,
-          text: 'Vídeos que mandarem para você por link continuam abrindo normalmente, um de cada vez.',
-          buttons,
-        };
-      }
       const buttons = [];
-      if (allowed) buttons.push({ label: 'Voltar ao vídeo do link', run: go(allowed.url) });
-      if (cfg.exitUrl) buttons.push({ label: 'Sair', run: go(cfg.exitUrl) });
-      return {
-        title: 'Só o vídeo do link',
-        text: 'Você abriu um vídeo curto por link, então só ele pode ser assistido. Ir para o próximo está bloqueado.',
-        buttons,
-      };
+      if (blockKind === 'feed') {
+        if (cfg.exitUrl) buttons.push({ label: t('goHome', cfg.siteName), run: go(cfg.exitUrl) });
+        if (history.length > 1) buttons.push({ label: t('back'), run: () => history.back() });
+        return { title: t('feedTitle', cfg.feedName), text: t('feedText'), buttons };
+      }
+      if (allowed) buttons.push({ label: t('backToLinked'), run: go(allowed.url) });
+      if (cfg.exitUrl) buttons.push({ label: t('leave'), run: go(cfg.exitUrl) });
+      return { title: t('nextTitle'), text: t('nextText'), buttons };
     }
 
     function mountOverlay() {
@@ -233,6 +232,7 @@
     function showOverlay() {
       if (!overlay) overlay = createOverlay();
       const { title, text, buttons } = overlayContent();
+      overlay.host.setAttribute('lang', i18n.resolve(language));
       overlay.title.textContent = title;
       overlay.text.textContent = text;
       overlay.actions.replaceChildren(
@@ -246,7 +246,7 @@
       overlay.actions.querySelector('button')?.focus({ preventScroll: true });
     }
 
-    // ---- gestos de rolagem -------------------------------------------------
+    // ---- scroll gestures -----------------------------------------------------
 
     const realTarget = (e) => e.composedPath()[0] || e.target;
     const fromOverlay = (e) => !!overlay && e.composedPath().includes(overlay.host);
@@ -263,7 +263,7 @@
     function onKeyDown(e) {
       if (mode === 'idle' || e.ctrlKey || e.metaKey || e.altKey) return;
       if (mode === 'blocked') {
-        // Com o aviso na tela, o teclado só serve para os botões dele.
+        // While the notice is up, the keyboard only drives its buttons.
         if (fromOverlay(e)) e.stopImmediatePropagation();
         else if (!/^F\d{1,2}$/.test(e.key)) stop(e);
         return;
@@ -271,8 +271,8 @@
       if (SCROLL_KEYS.has(e.key) && !isEditable(realTarget(e))) stop(e);
     }
 
-    // Registrados em document_start, na fase de captura da window: rodam antes
-    // de qualquer listener do site.
+    // Registered at document_start, in the window's capture phase: they run
+    // before any of the site's own listeners.
     window.addEventListener('wheel', onScrollGesture, { capture: true, passive: false });
     window.addEventListener('touchmove', onScrollGesture, { capture: true, passive: false });
     window.addEventListener('keydown', onKeyDown, true);
@@ -284,7 +284,7 @@
       true,
     );
 
-    // ---- detecção de troca de URL (os três sites são SPA) -------------------
+    // ---- URL change detection (all three sites are SPAs) ---------------------
 
     const onMaybeNavigated = () => {
       if (ready && location.href !== lastHref) evaluate();
@@ -297,13 +297,14 @@
     try {
       globalThis.navigation?.addEventListener('currententrychange', onMaybeNavigated);
     } catch {
-      /* Navigation API indisponível: o polling cobre */
+      /* no Navigation API: polling covers it */
     }
 
-    // ---- configurações -------------------------------------------------------
+    // ---- settings ------------------------------------------------------------
 
     const apply = (settings) => {
       enabled = settings[cfg.key] !== false;
+      language = settings.language || 'auto';
       root.classList.toggle(onClass, enabled);
     };
     loadSettings().then((s) => {
@@ -312,9 +313,12 @@
       evaluate();
     });
     onSettingsChanged(async () => {
-      const before = enabled;
+      const wasEnabled = enabled;
+      const oldLanguage = language;
       apply(await loadSettings());
-      if (ready && enabled !== before) evaluate();
+      if (!ready) return;
+      if (enabled !== wasEnabled) evaluate();
+      else if (language !== oldLanguage && mode === 'blocked') showOverlay();
     });
 
     return {
@@ -325,5 +329,5 @@
     };
   }
 
-  globalThis.__svc = { createEngine };
+  globalThis.__scrollZero = { createEngine };
 })();

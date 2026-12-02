@@ -1,11 +1,13 @@
 /*
- * YouTube: os Shorts somem da home, busca, inscrições, canal e menu (youtube.css).
- * Um link de Short (/shorts/ID) abre no player normal (/watch?v=ID), que toca
- * aquele vídeo e não tem rolagem infinita para o próximo Short.
+ * YouTube: Shorts disappear from home, search, subscriptions, channels and
+ * menus (youtube.css). A Shorts link (/shorts/ID) opens in the regular player
+ * (/watch?v=ID), which plays that video and has no endless scroll to the next.
  */
 (() => {
   'use strict';
   const SHORT_PATH = /^\/shorts\/([A-Za-z0-9_-]{6,})/;
+  // What YouTube calls Shorts in its own UI ("ショート" in Japanese, "Shorts" elsewhere).
+  const SHORTS_LABELS = new Set(['Shorts', 'ショート']);
 
   function classify(url) {
     const m = url.pathname.match(SHORT_PATH);
@@ -17,7 +19,7 @@
     return { type: 'other' };
   }
 
-  const engine = globalThis.__svc.createEngine({
+  const engine = globalThis.__scrollZero.createEngine({
     key: 'youtube',
     siteName: 'YouTube',
     feedName: 'Shorts',
@@ -25,8 +27,8 @@
     classify,
   });
 
-  // Clique num link de Short que escapou do CSS (descrição, comentário...):
-  // vai direto para o player normal, sem nem carregar a tela de Shorts.
+  // A click on a Shorts link that slipped past the CSS (description, comment...):
+  // go straight to the regular player without loading the Shorts screen at all.
   document.addEventListener(
     'click',
     (e) => {
@@ -42,7 +44,7 @@
     true,
   );
 
-  // Itens que só dá para reconhecer pelo texto (chips de filtro, entradas de menu).
+  // Items that can only be recognized by their text (filter chips, menu entries).
   const TEXT_TARGETS = [
     'yt-chip-cloud-chip-renderer',
     'ytd-guide-entry-renderer',
@@ -54,8 +56,8 @@
   function hideByText() {
     if (!engine.isEnabled()) return;
     for (const el of document.querySelectorAll(TEXT_TARGETS)) {
-      if (!el.hasAttribute('data-svc-hidden') && el.textContent.trim() === 'Shorts') {
-        el.setAttribute('data-svc-hidden', '');
+      if (!el.hasAttribute('data-sz-hidden') && SHORTS_LABELS.has(el.textContent.trim())) {
+        el.setAttribute('data-sz-hidden', '');
       }
     }
   }

@@ -1,7 +1,7 @@
 /*
- * TikTok: o feed (Para Você, Seguindo, Explorar, Amigos) fica bloqueado.
- * Um vídeo aberto por link (/@usuario/video/ID) toca, mas a página fica
- * travada e ir para o próximo vídeo cobre a tela.
+ * TikTok: the feed (For You, Following, Explore, Friends) is blocked.
+ * A video opened from a link (/@user/video/ID) plays, but the page is locked
+ * and moving on to the next video covers the screen.
  */
 (() => {
   'use strict';
@@ -16,11 +16,11 @@
     return { type: 'other' };
   }
 
-  globalThis.__svc.createEngine({
+  globalThis.__scrollZero.createEngine({
     key: 'tiktok',
     siteName: 'TikTok',
-    feedName: 'vídeos do TikTok',
-    exitUrl: null, // a home do TikTok é o próprio feed
+    feedName: 'TikTok',
+    exitUrl: null, // TikTok's home page is the feed itself
     classify,
   });
 })();
